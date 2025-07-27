@@ -1,0 +1,34 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Vendor services" %>
+
+<h1>Vendor services</h1>
+
+<div id="vendor_services" class="row">
+  <% @vendor_services.each do |vendor_service| %>
+    <div class="col-md-4 mb-4">
+      <div class="card text-white bg-dark" style="width: 100%;">
+        <!-- Placeholder image – replace with dynamic image if available -->
+        <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg" class="card-img-top" alt="<%= vendor_service.vendor&.vendor_name || "Vendor" %>">
+
+        <div class="card-body">
+          <h5 class="card-title"><%= vendor_service.vendor&.vendor_name || "Vendor Name" %></h5>
+          <p class="card-text">
+            <%= truncate(vendor_service.service_desc, length: 100) %>
+          </p>
+          <% if user_signed_in? %>
+            <%= link_to "Show this vendor service", vendor_service, class: "btn btn-primary" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<% if user_signed_in? %>
+  <%= link_to "New vendor service", new_vendor_service_path, class: "btn btn-success mt-4" %>
+<% end %>
+
+<% if @vendor_services.empty? %>
+  <p class="text-muted mt-3">No vendor services available at the moment.</p>
+<% end %>

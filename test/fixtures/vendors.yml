@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  vendor_name: MyString
+  vendor_location: MyString
+  vendor_category: MyString
+  vendor_contact: MyString
+  vendor_email: MyString
+
+two:
+  vendor_name: MyString
+  vendor_location: MyString
+  vendor_category: MyString
+  vendor_contact: MyString
+  vendor_email: MyString

@@ -1,0 +1,12 @@
+<% content_for :title, "Editing vendor service" %>
+
+<h1>Editing vendor service</h1>
+
+<%= render "form", vendor_service: @vendor_service %>
+
+<br>
+
+<div>
+  <%= link_to "Show this vendor service", @vendor_service %> |
+  <%= link_to "Back to vendor services", vendor_services_path %>
+</div>

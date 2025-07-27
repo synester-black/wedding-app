@@ -1,0 +1,27 @@
+<div id="<%= dom_id vendor_service %>">
+  <p>
+    <strong>Vendor name:</strong>
+    <%= vendor_service.vendor&.vendor_name || "N/A" %>
+  </p>
+
+  <p>
+    <strong>Service category:</strong>
+    <%= vendor_service.service_category %>
+  </p>
+
+  <p>
+    <strong>Price:</strong>
+    <%= vendor_service.Price %>
+  </p>
+
+  <p>
+    <strong>Vendor contact:</strong>
+    <%= vendor_service.vendor_contact %>
+  </p>
+
+  <p>
+    <strong>Service desc:</strong>
+    <%= vendor_service.service_desc %>
+  </p>
+
+</div>

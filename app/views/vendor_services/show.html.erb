@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @vendor_service %>
+
+<div>
+  <%= link_to "Edit this vendor service", edit_vendor_service_path(@vendor_service) %> |
+  <%= link_to "Back to vendor services", vendor_services_path %>
+
+  <%= button_to "Destroy this vendor service", @vendor_service, method: :delete %>
+</div>

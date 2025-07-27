@@ -1,0 +1,28 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Vendors" %>
+
+<h1>Vendors</h1>
+
+<div id="vendors" class="row">
+  <% @vendors.each do |vendor| %>
+    <div class="col-md-4 mb-4">
+      <div class="card text-white bg-dark" style="width: 100%;">
+        <%# Replace with actual image if available %>
+        <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg" class="card-img-top" alt="<%= vendor.vendor_name %>">
+        <div class="card-body">
+          <h5 class="card-title"><%= vendor.vendor_name %></h5>
+          <p class="card-text">
+            <%= truncate(vendor.vendor_description, length: 100) if vendor.respond_to?(:description) %>
+          </p>
+          <%= link_to "Show this vendor", vendor, class: "btn btn-primary" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%= link_to "New vendor", new_vendor_path, class: "btn btn-success mt-4" %>
+<% if @vendors.empty? %>
+  <p class="text-muted">No vendors available at the moment.</p>
+<% end %>

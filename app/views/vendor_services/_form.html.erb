@@ -1,0 +1,45 @@
+<%= form_with(model: vendor_service) do |form| %>
+  <% if vendor_service.errors.any? %>
+    <div style="color: red">
+       <p class="notice"><%= notice %></p>
+       <p class="alert"><%= alert %></p>
+      <h2><%= pluralize(vendor_service.errors.count, "error") %> prohibited this vendor_service from being saved:</h2>
+
+      <ul>
+        <% vendor_service.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :vendor_id, "Select Vendor" %>
+    <%= form.collection_select :vendor_id, Vendor.all, :id, :vendor_name, prompt: "Choose a vendor" %>
+  </div>
+
+
+  <div class="field">
+    <%= form.label :service_category, style: "display: block" %>
+    <%= form.text_field :service_category %>
+  </div>
+
+  <div>
+    <%= form.label :Price, style: "display: block" %>
+    <%= form.text_field :Price %>
+  </div>
+
+  <div>
+    <%= form.label :vendor_contact, style: "display: block" %>
+    <%= form.text_field :vendor_contact %>
+  </div>
+
+  <div>
+    <%= form.label :service_desc, style: "display: block" %>
+    <%= form.text_field :service_desc %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
